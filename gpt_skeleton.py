@@ -198,7 +198,7 @@ class GPT(nn.Module):
     def generate(self, idx, max_new_tokens, temperature=1.0, top_k=None):
         for _ in range(max_new_tokens):
 
-            idx_cond = idx[:, -block_size:]
+            idx_cond = idx[:, -self.block_size:]
             logits, _ = self(idx_cond)  #logits: (B, T, V)
             logits = logits[:, -1, :]  #(B, T, V) -> (B, V)
 

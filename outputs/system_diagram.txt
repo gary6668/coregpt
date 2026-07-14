@@ -1,0 +1,68 @@
+# GPT Skeleton Module Diagram
+
+Scope: this diagram describes the original `gpt_skeleton.py` core model modules.
+The later experiment files only provide data, training, visualization, and report outputs.
+
+Mature GPT runtime framework:
+raw text / corpus
+  -> tokenizer and batch sampler
+  -> GPT model core
+  -> logits
+  -> training loss + optimizer update
+  -> autoregressive generation / evaluation
+
+Implemented in `gpt_skeleton.py`:
+1. GPT
+   idx
+     -> token_embedding_table
+     -> position_embedding_table
+     -> Transformer Block x n_layer
+     -> final LayerNorm `ln_f`
+     -> language-model head `lm_head`
+     -> logits
+     -> optional cross-entropy loss when targets are provided
+
+2. Block
+   x
+     -> LayerNorm `ln1`
+     -> MultiHeadCausalSelfAttention
+     -> residual add
+     -> LayerNorm `ln2`
+     -> MLP
+     -> residual add
+
+3. MultiHeadCausalSelfAttention
+   input x
+     -> several SingleHeadCausalSelfAttention modules
+     -> concatenate heads
+     -> output projection
+
+4. SingleHeadCausalSelfAttention
+   x
+     -> key / query / value linear projections
+     -> scaled attention scores
+     -> causal lower-triangular mask
+     -> softmax
+     -> weighted sum of values
+
+5. MLP
+   Linear(n_embd, 4 * n_embd)
+     -> GELU
+     -> Linear(4 * n_embd, n_embd)
+
+6. Generation path
+   context ids
+     -> crop to block_size
+     -> GPT forward
+     -> last-step logits
+     -> temperature / optional top_k
+     -> multinomial sampling
+     -> append sampled token
+
+Mature system parts not owned by the skeleton core:
+- large-scale dataset pipeline
+- train / validation split
+- checkpoint manager
+- experiment tracking
+- evaluation suite
+- deployment or serving interface

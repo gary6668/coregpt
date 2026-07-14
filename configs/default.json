@@ -1,0 +1,19 @@
+{
+  "corpus": "data/shakespeare_char.txt",
+  "output_dir": "outputs",
+  "seed": 42,
+  "steps": 500,
+  "batch_size": 32,
+  "block_size": 64,
+  "n_embd": 64,
+  "n_head": 4,
+  "n_layer": 3,
+  "learning_rate": 0.0003,
+  "sample_tokens": 300,
+  "sample_context": "\n",
+  "num_samples": 3,
+  "temperature": 0.8,
+  "top_k": 20,
+  "plots": false,
+  "demo_architecture": false
+}

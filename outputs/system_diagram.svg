@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="640" y="38" text-anchor="middle" font-size="24" font-family="Arial" fill="#111827">GPT Skeleton Module Map</text>
+<text x="640" y="64" text-anchor="middle" font-size="14" font-family="Arial" fill="#4b5563">Scope: original gpt_skeleton.py core modules; experiment files are wrappers for data, training, visualization, and report outputs.</text>
+<rect x="40" y="100" width="210" height="112" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+<text x="54" y="125" font-size="16" font-family="Arial" font-weight="700" fill="#111827">Mature Runtime</text>
+<text x="54" y="150" font-size="13" font-family="Arial" fill="#374151">corpus -> tokenizer</text>
+<text x="54" y="172" font-size="13" font-family="Arial" fill="#374151">batch sampler</text>
+<text x="54" y="194" font-size="13" font-family="Arial" fill="#374151">optimizer / eval</text>
+<rect x="305" y="92" width="300" height="128" rx="8" fill="#eef2ff" stroke="#334155" stroke-width="1.4"/>
+<text x="319" y="117" font-size="16" font-family="Arial" font-weight="700" fill="#111827">GPT</text>
+<text x="319" y="142" font-size="13" font-family="Arial" fill="#374151">token_embedding_table</text>
+<text x="319" y="164" font-size="13" font-family="Arial" fill="#374151">position_embedding_table</text>
+<text x="319" y="186" font-size="13" font-family="Arial" fill="#374151">blocks -> ln_f -> lm_head</text>
+<text x="319" y="208" font-size="13" font-family="Arial" fill="#374151">forward(idx, targets) -> logits/loss</text>
+<rect x="660" y="92" width="250" height="128" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+<text x="674" y="117" font-size="16" font-family="Arial" font-weight="700" fill="#111827">Output Paths</text>
+<text x="674" y="142" font-size="13" font-family="Arial" fill="#374151">training: logits -> CE loss</text>
+<text x="674" y="164" font-size="13" font-family="Arial" fill="#374151">generation: last logits</text>
+<text x="674" y="186" font-size="13" font-family="Arial" fill="#374151">temperature/top_k sampling</text>
+<line x1="250" y1="156" x2="305" y2="156" stroke="#475569" stroke-width="1.4"/>
+<polygon points="305,156 296,151 296,161" fill="#475569"/>
+<line x1="605" y1="156" x2="660" y2="156" stroke="#475569" stroke-width="1.4"/>
+<polygon points="660,156 651,151 651,161" fill="#475569"/>
+<rect x="80" y="300" width="260" height="150" rx="8" fill="#eef2ff" stroke="#334155" stroke-width="1.4"/>
+<text x="94" y="325" font-size="16" font-family="Arial" font-weight="700" fill="#111827">Block</text>
+<text x="94" y="350" font-size="13" font-family="Arial" fill="#374151">ln1 -> self-attention</text>
+<text x="94" y="372" font-size="13" font-family="Arial" fill="#374151">residual add</text>
+<text x="94" y="394" font-size="13" font-family="Arial" fill="#374151">ln2 -> MLP</text>
+<text x="94" y="416" font-size="13" font-family="Arial" fill="#374151">residual add</text>
+<rect x="390" y="285" width="300" height="180" rx="8" fill="#eef2ff" stroke="#334155" stroke-width="1.4"/>
+<text x="404" y="310" font-size="16" font-family="Arial" font-weight="700" fill="#111827">MultiHeadCausalSelfAttention</text>
+<text x="404" y="335" font-size="13" font-family="Arial" fill="#374151">SingleHead x n_head</text>
+<text x="404" y="357" font-size="13" font-family="Arial" fill="#374151">concatenate head outputs</text>
+<text x="404" y="379" font-size="13" font-family="Arial" fill="#374151">linear output projection</text>
+<text x="404" y="401" font-size="13" font-family="Arial" fill="#374151">preserves B x T x C shape</text>
+<rect x="740" y="270" width="330" height="210" rx="8" fill="#eef2ff" stroke="#334155" stroke-width="1.4"/>
+<text x="754" y="295" font-size="16" font-family="Arial" font-weight="700" fill="#111827">SingleHeadCausalSelfAttention</text>
+<text x="754" y="320" font-size="13" font-family="Arial" fill="#374151">key / query / value projections</text>
+<text x="754" y="342" font-size="13" font-family="Arial" fill="#374151">scaled q @ k^T attention scores</text>
+<text x="754" y="364" font-size="13" font-family="Arial" fill="#374151">causal lower-triangular mask</text>
+<text x="754" y="386" font-size="13" font-family="Arial" fill="#374151">softmax over previous tokens</text>
+<text x="754" y="408" font-size="13" font-family="Arial" fill="#374151">weighted sum of values</text>
+<line x1="340" y1="375" x2="390" y2="375" stroke="#475569" stroke-width="1.4"/>
+<polygon points="390,375 381,370 381,380" fill="#475569"/>
+<line x1="690" y1="375" x2="740" y2="375" stroke="#475569" stroke-width="1.4"/>
+<polygon points="740,375 731,370 731,380" fill="#475569"/>
+<rect x="80" y="540" width="260" height="128" rx="8" fill="#eef2ff" stroke="#334155" stroke-width="1.4"/>
+<text x="94" y="565" font-size="16" font-family="Arial" font-weight="700" fill="#111827">MLP</text>
+<text x="94" y="590" font-size="13" font-family="Arial" fill="#374151">Linear: n_embd -> 4*n_embd</text>
+<text x="94" y="612" font-size="13" font-family="Arial" fill="#374151">GELU nonlinearity</text>
+<text x="94" y="634" font-size="13" font-family="Arial" fill="#374151">Linear: 4*n_embd -> n_embd</text>
+<rect x="390" y="540" width="300" height="128" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.4"/>
+<text x="404" y="565" font-size="16" font-family="Arial" font-weight="700" fill="#111827">Generation Method</text>
+<text x="404" y="590" font-size="13" font-family="Arial" fill="#374151">crop context to block_size</text>
+<text x="404" y="612" font-size="13" font-family="Arial" fill="#374151">forward pass</text>
+<text x="404" y="634" font-size="13" font-family="Arial" fill="#374151">sample next token</text>
+<text x="404" y="656" font-size="13" font-family="Arial" fill="#374151">append and repeat</text>
+<rect x="740" y="540" width="360" height="160" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="754" y="565" font-size="16" font-family="Arial" font-weight="700" fill="#111827">Not Core Skeleton Ownership</text>
+<text x="754" y="590" font-size="13" font-family="Arial" fill="#374151">large dataset pipeline</text>
+<text x="754" y="612" font-size="13" font-family="Arial" fill="#374151">train/validation evaluation suite</text>
+<text x="754" y="634" font-size="13" font-family="Arial" fill="#374151">checkpoint/experiment tracker</text>
+<text x="754" y="656" font-size="13" font-family="Arial" fill="#374151">serving or deployment layer</text>
+<text x="40" y="805" font-size="14" font-family="Arial" fill="#4b5563">Implemented modules in skeleton: GPT, Block, MultiHeadCausalSelfAttention, SingleHeadCausalSelfAttention, MLP, forward loss path, autoregressive generate path.</text>
+</svg>
